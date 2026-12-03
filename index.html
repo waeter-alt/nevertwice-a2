@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="fr" data-surface="nuit" data-hud-haut="nuit" data-hud-bas="nuit">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>nevertwice. · Fait une fois. Tourne pour de bon.</title>
+  <meta name="description" content="Nevertwice automatise l'administratif répétitif des cabinets d'expertise comptable de 1 à 10 personnes : relances de pièces manquantes, suivi des devis, collecte des pièces, facture électronique, dans votre Microsoft 365.">
+  <meta name="theme-color" content="#0e0f10">
+  <link rel="icon" href="./favicon-32.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" crossorigin src="./assets/index-DrfrEzqh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ByUHnDq-.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- CHARGEMENT : la trace de la balise et un compteur 000 → 100. Jamais plus de 1,4 s ; absent sans JavaScript. -->
+  <div class="chargement" aria-hidden="true">
+    <svg class="chargement-balise" viewBox="-60 -56 120 104"><path class="chargement-trace" d="M8.66 -40 A10 10 0 0 0 -8.66 -40 L-39.84 14 A10 10 0 0 0 -31.18 29 L31.18 29 A10 10 0 0 0 39.84 14 Z"/><circle class="chargement-voyant" cx="0" cy="0" r="6"/></svg>
+    <p class="chargement-compteur mono"><span data-compteur>000</span><span>Mise sous tension</span></p>
+  </div>
+
+  <!-- La forme en métal liquide (décorative : tout le texte est dans la page). Fond transparent. -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Sans WebGL : la même histoire en six dessins vectoriels qui se relaient (fouillis → balise). -->
+  <div class="secours" aria-hidden="true">
+    <svg viewBox="-120 -110 240 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="s-chrome" x1="0" x2="0.35" y1="0" y2="1">
+          <stop offset="0" stop-color="#d4d6dc"/><stop offset="0.32" stop-color="#5d6068"/><stop offset="0.46" stop-color="#c9ccd4"/>
+          <stop offset="0.6" stop-color="#2a2c31"/><stop offset="1" stop-color="#8d9099"/>
+        </linearGradient>
+        <linearGradient id="s-arete" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e2e4ea"/><stop offset="1" stop-color="#3b3d43"/></linearGradient>
+      </defs>
+      <g class="secours-forme" data-f="0"><path fill="url(#s-chrome)" d="M-78 -12 C-92 -58 -40 -74 -8 -52 C20 -82 78 -66 70 -22 C104 -4 92 52 46 50 C22 82 -40 76 -46 42 C-92 46 -98 12 -78 -12 Z"/></g>
+      <g class="secours-forme" data-f="1"><circle r="72" fill="none" stroke="url(#s-chrome)" stroke-width="30"/><circle cx="72" cy="0" r="22" fill="url(#s-arete)"/><circle cx="-36" cy="62" r="22" fill="url(#s-arete)"/><circle cx="-36" cy="-62" r="22" fill="url(#s-arete)"/></g>
+      <g class="secours-forme" data-f="2"><circle r="88" fill="url(#s-arete)"/><circle r="80" fill="url(#s-chrome)"/></g>
+      <g class="secours-forme" data-f="3"><path fill="url(#s-chrome)" stroke="url(#s-arete)" stroke-width="6" d="M30 -74 C14 -98 -14 -98 -30 -74 L-84 22 C-98 50 -82 64 -54 64 L54 64 C82 64 98 50 84 22 Z"/></g>
+      <g class="secours-forme" data-f="4"><path fill="url(#s-chrome)" stroke="url(#s-arete)" stroke-width="5" d="M17.3 -82 A20 20 0 0 0 -17.3 -82 L-86.6 38 A20 20 0 0 0 -69.3 68 L69.3 68 A20 20 0 0 0 86.6 38 Z"/></g>
+      <g class="secours-forme" data-f="5"><path fill="url(#s-chrome)" stroke="url(#s-arete)" stroke-width="5" d="M17.3 -82 A20 20 0 0 0 -17.3 -82 L-86.6 38 A20 20 0 0 0 -69.3 68 L69.3 68 A20 20 0 0 0 86.6 38 Z"/>
+        <path fill="none" stroke="#141516" stroke-width="2" opacity=".8" d="M10.4 -50 A12 12 0 0 0 -10.4 -50 L-52 22 A12 12 0 0 0 -41.6 40 L41.6 40 A12 12 0 0 0 52 22 Z"/>
+        <circle class="secours-voyant" cy="8" r="10" fill="var(--voyant, #2FF08A)"/></g>
+    </svg>
+  </div>
+
+  <!-- Sans WebGL : la marée pastel en simple aplat qui monte. -->
+  <div class="maree-secours" aria-hidden="true"></div>
+
+  <!-- HUD HAUT : la marque à gauche, la navigation en micro-capitales à droite (repliée en « Menu » après l'accueil). -->
+  <header class="hud hud-haut" data-hud="nuit">
+    <a class="hud-marque" href="#accueil" aria-label="nevertwice., retour en haut de page" data-curseur="lien">
+      <span data-wordmark>nevertwice.</span>
+    </a>
+    <nav class="nav-haut" aria-label="Sections de la page">
+      <ol>
+        <li><a href="#accueil" data-cible="accueil" data-curseur="lien">Accueil</a></li>
+        <li><a href="#automatise" data-cible="automatise" data-curseur="lien">Ce que ça automatise</a></li>
+        <li><a href="#facture-electronique" data-cible="facture-electronique" data-curseur="lien">Facture électronique</a></li>
+        <li><a href="#comment" data-cible="comment" data-curseur="lien" data-legende="6 étapes">Comment ça marche</a></li>
+        <li><a href="#controle" data-cible="controle" data-curseur="lien">Ce que vous gardez</a></li>
+        <li><a href="#questions" data-cible="questions" data-curseur="lien">Questions</a></li>
+        <li><a href="#contact" data-cible="contact" data-curseur="lien" data-legende="≈ 1 h · visio · gratuit">Réserver un audit</a></li>
+      </ol>
+    </nav>
+    <div class="hud-actions">
+      <a class="hud-reserver mono" href="#contact" data-curseur="lien" data-legende="≈ 1 h · visio · gratuit">Réserver un audit</a>
+      <button class="menu-bouton mono" type="button" aria-expanded="false" aria-controls="menu" data-curseur="lien">
+        <span class="brouille" data-brouille>Menu</span><span class="menu-icone" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENU PLEIN ÉCRAN : il naît du point du logo, les libellés s'écrivent lettre à lettre. -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-surface="pastel" hidden>
+    <nav class="menu-nav" aria-label="Sections de la page">
+      <ol class="menu-liste">
+        <li><a href="#accueil" data-cible="accueil" data-curseur="lien"><span class="menu-num mono">01</span><span class="menu-mot" data-brouille>Accueil</span></a></li>
+        <li><a href="#automatise" data-cible="automatise" data-curseur="lien"><span class="menu-num mono">02</span><span class="menu-mot" data-brouille>Ce que ça automatise</span></a></li>
+        <li><a href="#facture-electronique" data-cible="facture-electronique" data-curseur="lien"><span class="menu-num mono">03</span><span class="menu-mot" data-brouille>Facture électronique</span></a></li>
+        <li><a href="#comment" data-cible="comment" data-curseur="lien"><span class="menu-num mono">04</span><span class="menu-mot" data-brouille>Comment ça marche</span></a></li>
+        <li><a href="#controle" data-cible="controle" data-curseur="lien"><span class="menu-num mono">05</span><span class="menu-mot" data-brouille>Ce que vous gardez</span></a></li>
+        <li><a href="#questions" data-cible="questions" data-curseur="lien"><span class="menu-num mono">06</span><span class="menu-mot" data-brouille>Questions</span></a></li>
+        <li><a href="#contact" data-cible="contact" data-curseur="lien"><span class="menu-num mono">07</span><span class="menu-mot" data-brouille>Réserver un audit</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu-pied mono">
+      <p>Audit ≈ 1 h · visio · gratuit</p>
+      <p>Écrire à · [adresse de contact à confirmer]</p>
+      <button class="menu-fermer mono" type="button" data-curseur="lien">Fermer · Échap</button>
+    </div>
+  </div>
+
+  <!-- HUD BAS : position (gauche), visite (centre), bande-son (droite). -->
+  <div class="hud hud-bas" data-hud="nuit">
+    <p class="hud-position mono" aria-hidden="true">
+      <svg class="hud-balise" viewBox="-24 -24 48 44"><path class="hud-balise-tri" d="M4.33 -17 A5 5 0 0 0 -4.33 -17 L-17.32 5.5 A5 5 0 0 0 -12.99 13 L12.99 13 A5 5 0 0 0 17.32 5.5 Z"/><rect class="hud-balise-barre" x="-1.7" y="-12" width="3.4" height="9" rx="1.7"/><circle class="hud-balise-point" cx="0" cy="2.5" r="2.9"/></svg>
+      <span data-pos-num>01</span><span class="hud-sep">/ 07</span><span data-pos-nom>Accueil</span>
+    </p>
+    <button class="visite mono" type="button" data-curseur="lien" aria-pressed="false">
+      <span class="visite-icone" aria-hidden="true"></span><span data-visite-texte>Faire le tour</span>
+    </button>
+    <div class="son mono">
+      <button class="son-fleche" type="button" data-son-precedent data-curseur="lien" aria-label="Ambiance précédente">‹</button>
+      <span class="son-titre" data-son-titre aria-live="polite">1. Veille de nuit</span>
+      <button class="son-fleche" type="button" data-son-suivant data-curseur="lien" aria-label="Ambiance suivante">›</button>
+      <button class="son-bouton" type="button" data-son-bouton data-curseur="lien" aria-pressed="false" aria-label="Activer la bande-son (coupée)">
+        <span class="son-barres" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <main id="contenu">
+    <!-- 01 · ACCUEIL -->
+    <section id="accueil" class="ecran accueil" data-section="01" data-nom="Accueil" data-surface="nuit" data-cadre="accueil" aria-labelledby="titre-accueil">
+      <div class="collant"><div class="calque">
+        <div class="accueil-texte">
+          <p class="surtitre mono">Pour les cabinets d'expertise comptable · 1 à 10 personnes</p>
+          <h1 id="titre-accueil" class="titre-scene">Fait une fois.<br>Tourne pour de bon.</h1>
+          <p class="chapo">Nevertwice automatise l'administratif répétitif des cabinets d'expertise comptable de 1 à 10 personnes&nbsp;: relances de pièces manquantes, suivi des devis, collecte des pièces, facture électronique. Les automatisations tournent dans votre Microsoft&nbsp;365, sur des comptes à votre nom.</p>
+          <p class="fait">Premier rendez-vous&nbsp;: un audit gratuit d'environ 1&nbsp;h, en visio. Vous repartez avec un devis chiffré en heures, et une petite automatisation offerte, installée avec vous.</p>
+          <div class="actions">
+            <a class="bouton" href="#contact" data-curseur="bouton" data-legende="≈ 1 h · visio · gratuit"><span>Réserver un audit</span></a>
+            <a class="lien-discret" href="#comment" data-curseur="lien" data-legende="6 étapes">Comment ça marche</a>
+          </div>
+        </div>
+        <div class="zone-objet" data-curseur="objet" aria-hidden="true"></div>
+      </div></div>
+    </section>
+
+    <!-- 02 · CE QUE ÇA AUTOMATISE : trois panneaux, chacun en deux temps (« aujourd'hui » puis « avec nevertwice. »). -->
+    <section id="automatise" class="ecran automatise" data-section="02" data-nom="Ce que ça automatise" data-surface="nuit" data-cadre="automatise" aria-labelledby="titre-automatise">
+      <div class="collant"><div class="calque">
+        <div class="auto-gauche">
+          <p class="surtitre mono">Ce que ça automatise</p>
+          <h2 id="titre-automatise" class="titre-plan">Trois tâches, décrites pas à pas.</h2>
+          <p class="accroche">Pour chacune&nbsp;: ce que vous faites aujourd'hui, ce qui est mis en place, ce qui reste à vous, ce qu'il faut fournir, ce que vous suivez.</p>
+          <nav class="onglets" aria-label="Les tâches">
+            <button type="button" class="onglet mono" data-aller="0" data-curseur="lien" data-legende="Envoyé depuis votre adresse"><span>1</span>Relances</button>
+            <button type="button" class="onglet mono" data-aller="1" data-curseur="lien"><span>2</span>Devis</button>
+            <button type="button" class="onglet mono" data-aller="2" data-curseur="lien"><span>3</span>Pièces</button>
+            <a class="onglet mono" href="#facture-electronique" data-curseur="lien" data-legende="Émission TPE / PME : 01.09.2027"><span>4</span>Facture électronique →</a>
+          </nav>
+          <div class="zone-objet" data-curseur="objet" aria-hidden="true"></div>
+          <p class="etat-objet mono" aria-hidden="true"><span class="etat-voyant"></span><span data-etat-objet>À la main · chaque semaine</span></p>
+          <p class="note mono">Les délais, les textes des messages et le circuit exact sont fixés avec vous à l'audit et au cadrage. Les exemples ci-dessous sont des réglages types, pas des promesses de résultat.</p>
+        </div>
+
+        <div class="panneaux">
+          <!-- Panneau 1 · relances -->
+          <article class="panneau temps" data-t="0" data-t-ordi="0" data-phases="2" aria-labelledby="p1-titre">
+            <p class="panneau-num mono">01 / 03</p>
+            <h3 id="p1-titre" class="panneau-titre">Les relances de pièces manquantes.</h3>
+            <div class="avant">
+              <p class="etiquette mono">Aujourd'hui</p>
+              <p>Pour chaque dossier incomplet, un collaborateur retrouve la liste des pièces qui manquent, réécrit un e-mail, l'envoie, note la date quelque part, et recommence une semaine plus tard. Le client renvoie la moitié des pièces, dans un autre fil. Personne ne sait plus qui a été relancé, ni quand.</p>
+            </div>
+            <div class="apres">
+              <p class="etiquette mono">Avec nevertwice. <span class="micro">Envoyé depuis votre adresse</span></p>
+              <ol class="frise" aria-label="La frise d'une relance, réglage type">
+                <li class="pas"><span class="jour mono">J0</span><span class="quoi">pièce marquée manquante</span><span class="effet">e-mail envoyé depuis votre adresse</span></li>
+                <li class="pas"><span class="jour mono">J+3</span><span class="quoi">pas de réponse</span><span class="effet">relance 1 (liste à jour)</span></li>
+                <li class="pas"><span class="jour mono">J+7</span><span class="quoi">pas de réponse</span><span class="effet">relance 2</span></li>
+                <li class="pas"><span class="jour mono">J+10</span><span class="quoi">pas de réponse</span><span class="effet">alerte au collaborateur&nbsp;: «&nbsp;à appeler&nbsp;»</span></li>
+                <li class="pas pas-toujours"><span class="jour mono">À tout moment</span><span class="quoi">réponse reçue</span><span class="effet">relances arrêtées, ligne mise à jour</span></li>
+              </ol>
+              <p class="legende mono">Délais d'exemple. Les vôtres sont fixés au cadrage.</p>
+            </div>
+            <p class="reste"><span class="etiquette mono">Reste à vous</span> Décider quelles pièces manquent, vérifier la pièce reçue, l'appel quand l'écrit n'a pas suffi.</p>
+            <details class="detail">
+              <summary class="mono" data-curseur="lien">Le détail</summary>
+              <div class="detail-corps">
+                <h4 class="mono">Avec nevertwice., pas à pas</h4>
+                <ol class="liste-num">
+                  <li><strong>Déclencheur&nbsp;:</strong> une pièce est marquée «&nbsp;manquante&nbsp;» dans votre tableau de suivi (un fichier Excel dans votre Microsoft&nbsp;365), ou une échéance approche.</li>
+                  <li><strong>Envoi&nbsp;:</strong> un e-mail part de votre adresse, avec votre signature, au contact du client. Il liste les pièces qui manquent pour ce dossier et dit comment les envoyer.</li>
+                  <li><strong>Relances&nbsp;:</strong> sans réponse, une relance part aux délais que vous avez choisis. Elle reprend la liste à jour&nbsp;: une pièce reçue entre-temps n'y figure plus.</li>
+                  <li><strong>Retour&nbsp;:</strong> la réponse du client arrive dans votre boîte, dans le même fil. Le tableau passe la ligne en «&nbsp;réponse reçue&nbsp;» et les relances s'arrêtent pour ce client.</li>
+                  <li><strong>Fin de course&nbsp;:</strong> après la dernière relance sans réponse, le collaborateur responsable du dossier reçoit une alerte&nbsp;: «&nbsp;Dossier X&nbsp;: N relances sans réponse, à appeler.&nbsp;»</li>
+                </ol>
+                <h4 class="mono">Reste à vous</h4>
+                <ul class="liste">
+                  <li>Décider quelles pièces manquent&nbsp;: la liste vient de vous ou de votre logiciel. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: lecture automatique de la liste depuis le logiciel de production du cabinet, selon le logiciel]</span></li>
+                  <li>Vérifier que la pièce reçue est la bonne.</li>
+                  <li>L'appel téléphonique, quand les relances écrites n'ont pas suffi.</li>
+                  <li>Le texte des messages&nbsp;: vous le validez avant la mise en route. Au choix, chaque relance part seule ou attend votre clic dans vos brouillons Outlook.</li>
+                </ul>
+                <h4 class="mono">À fournir</h4>
+                <ul class="liste">
+                  <li>Microsoft&nbsp;365 avec Outlook (Google Workspace&nbsp;: examiné au cas par cas).</li>
+                  <li>La liste de vos clients avec l'adresse du bon contact (celle que vous avez déjà).</li>
+                  <li>Le texte de vos relances actuelles, s'il existe&nbsp;: on part de vos mots.</li>
+                </ul>
+                <h4 class="mono">Vous suivez</h4>
+                <p>Dans le tableau&nbsp;: pour chaque dossier, les pièces demandées, reçues, le nombre de relances, la date de la dernière, et la liste «&nbsp;sans réponse, à appeler&nbsp;».</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Panneau 2 · devis -->
+          <article class="panneau temps" data-t="1" data-t-ordi="1" data-phases="2" aria-labelledby="p2-titre">
+            <p class="panneau-num mono">02 / 03</p>
+            <h3 id="p2-titre" class="panneau-titre">L'envoi et le suivi des devis.</h3>
+            <div class="avant">
+              <p class="etiquette mono">Aujourd'hui</p>
+              <p>Les propositions et lettres de mission partent en pièce jointe, une par une. Ensuite, rien ne les suit&nbsp;: celles qui attendent une réponse dorment dans les éléments envoyés, et la relance dépend de la mémoire de quelqu'un.</p>
+            </div>
+            <div class="apres">
+              <p class="etiquette mono">Avec nevertwice. <span class="micro">Le circuit d'un devis</span></p>
+              <div class="circuit circuit-devis" role="img" aria-label="Devis prêt, envoyé depuis votre adresse, en attente, relance, puis alerte « en attente depuis N jours ». Depuis l'attente : réponse signée, « signé, à vérifier », vous confirmez.">
+                <ol class="chaine">
+                  <li class="pas">Devis prêt</li><li class="pas">Envoyé <small>(votre adresse)</small></li><li class="pas">En attente</li><li class="pas">Relance</li><li class="pas pas-alerte">Alerte <small>«&nbsp;en attente depuis N jours&nbsp;»</small></li>
+                </ol>
+                <ol class="chaine chaine-branche">
+                  <li class="pas">Réponse signée</li><li class="pas">«&nbsp;Signé, à vérifier&nbsp;»</li><li class="pas pas-fin">Vous confirmez</li>
+                </ol>
+              </div>
+            </div>
+            <p class="reste"><span class="etiquette mono">Reste à vous</span> Le contenu et le prix du devis&nbsp;: Nevertwice ne rédige ni ne chiffre vos missions.</p>
+            <details class="detail">
+              <summary class="mono" data-curseur="lien">Le détail</summary>
+              <div class="detail-corps">
+                <h4 class="mono">Avec nevertwice., pas à pas</h4>
+                <ol class="liste-num">
+                  <li><strong>Déclencheur&nbsp;:</strong> vous déposez le devis prêt (PDF) dans un dossier «&nbsp;Devis à envoyer&nbsp;», ou vous l'envoyez depuis Outlook avec une catégorie dédiée. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: déclencheur exact selon l'outil de devis du cabinet]</span></li>
+                  <li><strong>Envoi&nbsp;:</strong> le devis part de votre adresse, avec un message type que vous avez validé.</li>
+                  <li><strong>Suivi&nbsp;:</strong> une ligne est créée dans le tableau des devis&nbsp;: client, objet, date d'envoi, statut «&nbsp;envoyé&nbsp;».</li>
+                  <li><strong>Relances&nbsp;:</strong> sans réponse, une relance part aux délais choisis, puis une alerte vous signale les devis qui attendent depuis trop longtemps.</li>
+                  <li><strong>Retour&nbsp;:</strong> quand le client répond avec le document signé, la ligne passe en «&nbsp;signé, à vérifier&nbsp;». Vous confirmez d'un clic. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: lecture directe du statut si le cabinet utilise un outil de signature électronique]</span></li>
+                  <li><strong>Suite possible&nbsp;:</strong> un devis signé peut ouvrir la demande de pièces du nouveau dossier (tâche 3).</li>
+                </ol>
+                <h4 class="mono">Reste à vous</h4>
+                <ul class="liste"><li>Le contenu et le prix du devis. Nevertwice ne rédige ni ne chiffre vos missions.</li><li>La négociation et les échanges avec le client.</li><li>La validation finale du statut «&nbsp;signé&nbsp;».</li></ul>
+                <h4 class="mono">À fournir</h4>
+                <ul class="liste"><li>Votre modèle de devis ou de lettre de mission, tel que vous l'utilisez.</li><li>Le nom de votre outil de signature électronique, si vous en avez un.</li></ul>
+                <h4 class="mono">Vous suivez</h4>
+                <p>Devis envoyés, en attente (avec leur ancienneté), signés, refusés. La liste des devis à relancer à la main.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- Panneau 3 · pièces -->
+          <article class="panneau temps" data-t="2" data-t-ordi="2" data-phases="2" aria-labelledby="p3-titre">
+            <p class="panneau-num mono">03 / 03</p>
+            <h3 id="p3-titre" class="panneau-titre">La collecte des pièces des clients.</h3>
+            <div class="avant">
+              <p class="etiquette mono">Aujourd'hui</p>
+              <p>Les pièces arrivent par e-mail dans la boîte de la personne qui suit le dossier, parfois en photo, parfois par lien de partage. Quelqu'un les ouvre, les renomme, les range dans le bon dossier client, et vérifie ce qui manque encore.</p>
+            </div>
+            <div class="apres">
+              <p class="etiquette mono">Avec nevertwice. <span class="micro">Le circuit d'une pièce</span></p>
+              <div class="circuit circuit-piece" role="img" aria-label="Le client envoie une pièce par e-mail ou par dépôt. Trois effets : accusé de réception depuis votre adresse ; pièce enregistrée dans Clients / nom / année, renommée ; pièce cochée dans le tableau, relances mises à jour. Expéditeur inconnu : dossier « À trier » et alerte à la personne désignée.">
+                <p class="pas pas-source">Client <small>e-mail ou dépôt</small></p>
+                <ul class="fourche">
+                  <li class="pas">Accusé de réception <small>(votre adresse)</small></li>
+                  <li class="pas">Enregistrée dans «&nbsp;Clients / [nom] / [année]&nbsp;», renommée</li>
+                  <li class="pas">Tableau&nbsp;: pièce cochée → relances mises à jour</li>
+                </ul>
+                <p class="pas pas-alerte exception">Expéditeur inconnu → «&nbsp;À trier&nbsp;» + alerte à la personne désignée</p>
+              </div>
+            </div>
+            <p class="reste"><span class="etiquette mono">Reste à vous</span> Vérifier le contenu des pièces et les saisir dans votre logiciel, le dossier «&nbsp;À trier&nbsp;», les pièces papier.</p>
+            <details class="detail">
+              <summary class="mono" data-curseur="lien">Le détail</summary>
+              <div class="detail-corps">
+                <h4 class="mono">Avec nevertwice., pas à pas</h4>
+                <ol class="liste-num">
+                  <li><strong>Déclencheur&nbsp;:</strong> un client envoie une pièce à l'adresse de réception du cabinet (par exemple une adresse dédiée créée dans votre Microsoft&nbsp;365) ou la dépose dans son dossier partagé.</li>
+                  <li><strong>Accusé de réception&nbsp;:</strong> le client reçoit aussitôt une réponse de votre adresse&nbsp;: «&nbsp;Reçu&nbsp;: 3 pièces.&nbsp;» <span class="a-confirmer">[À confirmer par Duncan&nbsp;: formulation et contenu exact de l'accusé]</span></li>
+                  <li><strong>Rangement&nbsp;:</strong> chaque pièce jointe est enregistrée dans le dossier du client (OneDrive ou SharePoint, dans votre Microsoft&nbsp;365), renommée selon votre règle (par exemple date, client, type).</li>
+                  <li><strong>Mise à jour&nbsp;:</strong> la pièce est cochée dans le tableau de suivi&nbsp;; si elle était réclamée, elle sort de la liste des relances (tâche 1).</li>
+                  <li><strong>Cas non reconnu&nbsp;:</strong> expéditeur inconnu ou pièce illisible&nbsp;: elle va dans un dossier «&nbsp;À trier&nbsp;» et la personne désignée reçoit une alerte. Rien n'est jeté.</li>
+                  <li><strong>Option&nbsp;:</strong> lecture automatique de la pièce (type, date, montant, fournisseur) pour la classer plus finement. Si cette option demande un service payant, il est ouvert à votre nom et son coût est écrit dans le devis. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: disponibilité et coût selon la licence Microsoft du cabinet]</span></li>
+                </ol>
+                <h4 class="mono">Reste à vous</h4>
+                <ul class="liste"><li>Vérifier le contenu des pièces et les saisir ou les importer dans votre logiciel comptable. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: envoi direct vers le logiciel comptable, selon le logiciel]</span></li><li>Le dossier «&nbsp;À trier&nbsp;».</li><li>Les pièces papier.</li></ul>
+                <h4 class="mono">À fournir</h4>
+                <ul class="liste"><li>La correspondance client ↔ adresse e-mail (souvent déjà dans votre fichier clients).</li><li>Votre arborescence de dossiers et votre règle de nommage, si vous en avez une.</li><li>L'accord de la personne qui administre votre Microsoft&nbsp;365 pour créer l'adresse de réception, si nécessaire.</li></ul>
+                <h4 class="mono">Vous suivez</h4>
+                <p>Pièces reçues par client et par jour, dossiers complets et incomplets, contenu du dossier «&nbsp;À trier&nbsp;».</p>
+              </div>
+            </details>
+          </article>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 02 (fin) · RIEN À SIGNALER : la marée pastel monte, puis la page explique ce que veut dire le voyant vert. -->
+    <section id="rien" class="ecran rien" data-section="02" data-nom="Ce que ça automatise" data-surface="nuit" data-cadre="rien" aria-labelledby="titre-rien">
+      <div class="collant"><div class="calque calque-rien" data-surface="pastel">
+        <div class="zone-objet zone-rien" aria-hidden="true"></div>
+        <canvas class="trame-vivante" aria-hidden="true"></canvas>
+        <div class="rien-texte">
+          <p class="surtitre mono">Ce que veut dire le voyant</p>
+          <h2 id="titre-rien" class="rien-titre"><span>Rien</span> <span>à signaler.</span></h2>
+          <p class="rien-chapo">Chaque automatisation envoie une alerte par e-mail quand une exécution échoue. Tant que vous n'en recevez pas, il n'y a rien à faire.</p>
+          <dl class="lecture">
+            <div><dt class="mono"><span class="pastille pastille-vert"></span>Voyant vert</dt><dd>La dernière exécution a réussi.</dd></div>
+            <div><dt class="mono"><span class="pastille pastille-alerte"></span>Alerte</dt><dd>Un e-mail vous dit laquelle a échoué. Les journaux d'exécution disent ce qui a tourné, quand, et ce qui a échoué.</dd></div>
+          </dl>
+          <p class="micro-legende mono">Voyant vert = dernière exécution réussie</p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 03 · FACTURE ÉLECTRONIQUE : la frise réglementaire, puis ce que nous faisons et ne faisons pas. -->
+    <section id="facture-electronique" class="ecran facture" data-section="03" data-nom="Facture électronique" data-surface="pastel" data-cadre="facture" aria-labelledby="titre-facture">
+      <div class="collant"><div class="calque">
+        <div class="plan">
+          <div class="plan-tete">
+            <p class="surtitre mono">Facture électronique</p>
+            <h2 id="titre-facture" class="titre-plan">Facture électronique&nbsp;: ce qui change, ce que nous faisons.</h2>
+            <p class="accroche">Depuis le 1<sup>er</sup> septembre 2026, toutes les entreprises assujetties à la TVA doivent pouvoir recevoir des factures électroniques. Au 1<sup>er</sup> septembre 2027, les PME et micro-entreprises devront aussi les émettre. Votre cabinet compris.</p>
+          </div>
+          <div class="plan-corps plan-corps-a">
+            <div class="cellule temps" data-t="0" data-t-ordi="0">
+              <p class="etiquette mono">La frise réglementaire</p>
+              <ol class="frise-loi">
+                <li><time class="date mono" datetime="2026-09-01">01.09.2026</time><p>Réception obligatoire&nbsp;: toutes les entreprises.</p><p>Émission + e-reporting&nbsp;: grandes entreprises et ETI.</p></li>
+                <li class="a-venir"><time class="date mono" datetime="2027-09-01">01.09.2027</time><p>Émission + e-reporting&nbsp;: PME et micro-entreprises.</p><p class="micro mono">Émission TPE / PME&nbsp;: 01.09.2027</p></li>
+              </ol>
+              <p class="legende mono">Source&nbsp;: impots.gouv.fr, page «&nbsp;Je découvre la facturation électronique&nbsp;» (modifiée le 26/05/2026), consultée le 02/12/2026.</p>
+            </div>
+            <div class="cellule temps" data-t="1" data-t-ordi="0">
+              <p class="etiquette mono">Ce que dit la réforme</p>
+              <dl class="definitions">
+                <div><dt>Qui</dt><dd>Toutes les entreprises assujetties à la TVA, quel que soit leur chiffre d'affaires, y compris micro-entrepreneurs, indépendants et professions libérales, pour leurs factures entre entreprises établies en France.</dd></div>
+                <div><dt>Réception</dt><dd>Obligatoire pour toutes depuis le 1<sup>er</sup> septembre 2026.</dd></div>
+                <div><dt>Émission</dt><dd>Grandes entreprises et ETI depuis le 1<sup>er</sup> septembre 2026&nbsp;; PME et micro-entreprises au 1<sup>er</sup> septembre 2027.</dd></div>
+                <div><dt>Par où</dt><dd>Une plateforme agréée par l'administration, choisie par l'entreprise. Elle émet, reçoit et transmet les données à l'administration. Un PDF envoyé par e-mail ne sera plus une facture conforme.</dd></div>
+                <div><dt>Le reste</dt><dd>Les ventes aux particuliers, les opérations avec l'étranger et, pour les prestations de services, les données d'encaissement sont transmises à part («&nbsp;e-reporting&nbsp;»), selon le même calendrier.</dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="plan-corps plan-corps-b">
+            <div class="cellule cellule-large temps" data-t="2" data-t-ordi="1">
+              <p class="etiquette mono">Ce que ça change dans un cabinet</p>
+              <p class="phrase-claire">Votre cabinet doit déjà pouvoir recevoir les factures électroniques de ses fournisseurs soumis à l'émission, et émettra les siennes en 2027. En parallèle, vos clients TPE continuent souvent de vous envoyer du papier et des PDF&nbsp;: deux circuits à tenir en même temps.</p>
+            </div>
+            <div class="cellule temps" data-t="3" data-t-ordi="1">
+              <p class="etiquette mono"><span class="pastille pastille-vert"></span>Ce que Nevertwice fait</p>
+              <ul class="liste">
+                <li><strong>Relier vos outils existants à votre plateforme agréée</strong>, au lieu de les remplacer&nbsp;: un devis signé peut déclencher la préparation de la facture dans votre outil de facturation, son dépôt sur la plateforme, puis le suivi de son statut et la relance si elle n'est pas payée.</li>
+                <li><strong>Côté réception&nbsp;:</strong> récupérer les factures reçues sur la plateforme, les ranger dans le bon dossier et vous alerter, comme une pièce.</li>
+                <li><strong>Vérifier à l'audit</strong> ce que votre logiciel et votre plateforme font déjà. S'ils couvrent le besoin, on vous le dit, et il n'y a rien à acheter.</li>
+              </ul>
+            </div>
+            <div class="cellule temps" data-t="4" data-t-ordi="1">
+              <p class="etiquette mono"><span class="pastille pastille-non"></span>Ce que Nevertwice ne fait pas</p>
+              <ul class="liste">
+                <li>Nevertwice <strong>n'est pas une plateforme agréée</strong> et ne transmet pas vos factures à l'administration à la place de la plateforme.</li>
+                <li>Nevertwice ne choisit pas la plateforme à votre place et n'ouvre pas de compte à son nom&nbsp;: l'abonnement est le vôtre.</li>
+                <li>Nevertwice ne donne pas de conseil fiscal sur la réforme. C'est votre métier.</li>
+              </ul>
+              <details class="detail">
+                <summary class="mono" data-curseur="lien">Le détail</summary>
+                <div class="detail-corps">
+                  <ul class="liste">
+                    <li>Ce qui est faisable dépend de ce que votre plateforme et votre outil de facturation permettent (connexion directe, export, dépôt de fichiers). C'est vérifié à l'audit, avant tout devis. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: aucun circuit de démonstration avec une plateforme agréée n'existe encore]</span></li>
+                    <li>Format&nbsp;: une facture électronique est un fichier de données structurées (UBL, CII, ou un format mixte qui joint les données à une image de la facture). Un PDF ordinaire, un scan ou une facture envoyée par e-mail ne sont plus conformes.</li>
+                    <li>Votre plateforme n'a pas besoin d'être la même que celle de vos fournisseurs ou de vos clients.</li>
+                    <li>Le choix de la plateforme vous appartient. Nevertwice travaille avec celle que vous avez retenue.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+          <i class="losange" style="--x:0;--y:0" aria-hidden="true"></i><i class="losange" style="--x:1;--y:0" aria-hidden="true"></i>
+          <i class="losange" style="--x:0;--y:1" aria-hidden="true"></i><i class="losange" style="--x:1;--y:1" aria-hidden="true"></i>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 04 · COMMENT ÇA MARCHE (v4) : une scène, pas une colonne. En haut, le titre et un grand compteur ; au centre,
+         la fiche de l'étape (à gauche) et la forme (à droite), qui change franchement d'état à chaque étape ; en bas,
+         un rail de six stations qui se remplit. Puis le devis et le temps demandé prennent la place de la fiche. -->
+    <section id="comment" class="ecran comment" data-section="04" data-nom="Comment ça marche" data-surface="nuit" data-cadre="comment" aria-labelledby="titre-comment">
+      <div class="collant"><div class="calque">
+        <div class="comment-tete">
+          <p class="surtitre mono">Comment ça marche</p>
+          <h2 id="titre-comment" class="titre-plan">De la réservation à la mise en route.</h2>
+          <p class="accroche">Deux rendez-vous en visio avant toute décision&nbsp;: l'audit (environ 1&nbsp;h) et le compte rendu (30 à 45&nbsp;min).</p>
+        </div>
+        <p class="compteur" aria-hidden="true"><span class="compteur-num" data-compteur-etape>01</span><span class="compteur-total mono">/06</span></p>
+        <div class="zone-objet" data-curseur="objet" aria-hidden="true"></div>
+        <ol class="etapes temps" data-t="0" data-t-ordi="0" data-phases="6">
+            <li data-etape="0"><div class="ligne-tete"><span class="num mono">01</span><h3>Réservation.</h3></div>
+              <div class="ligne-corps"><div><p class="carte-etape mono" aria-hidden="true">Étape 01 / 06</p><p class="carte-titre" aria-hidden="true">Réservation.</p><p>Vous choisissez un créneau et répondez à 6 questions&nbsp;: effectif, messagerie, logiciels métier, tâche répétitive principale, qui gère votre informatique, environnement cloud (Microsoft Azure, Google Workspace).</p></div></div></li>
+            <li data-etape="1"><div class="ligne-tete"><span class="num mono">02</span><h3>Audit, environ 1&nbsp;h, en visio. Gratuit.</h3></div>
+              <div class="ligne-corps"><div><p class="carte-etape mono" aria-hidden="true">Étape 02 / 06</p><p class="carte-titre" aria-hidden="true">Audit, environ 1&nbsp;h, en visio. Gratuit.</p><p>Nous parlons de votre équipe et de vos outils. Vous listez vos tâches répétitives, puis nous chiffrons ensemble le temps qu'elles prennent&nbsp;: combien de fois par semaine, combien de minutes à chaque fois. Une tâche est retenue pour l'automatisation offerte&nbsp;: la plus simple. Nous vous disons aussi ce que vos logiciels automatisent déjà.</p>
+                <p class="a-preparer"><span class="etiquette mono">À préparer</span> Votre messagerie ouverte&nbsp;; la liste des 3 tâches qui vous font perdre le plus de temps&nbsp;; un exemple de fichier ou d'e-mail concerné, anonymisé. Aucun export de données clients.</p></div></div></li>
+            <li data-etape="2"><div class="ligne-tete"><span class="num mono">03</span><h3>Compte rendu et devis.</h3></div>
+              <div class="ligne-corps"><div><p class="carte-etape mono" aria-hidden="true">Étape 03 / 06</p><p class="carte-titre" aria-hidden="true">Compte rendu et devis.</p><p class="micro mono">Compte rendu&nbsp;: idéalement sous 24&nbsp;h ouvrées</p><p>Entre-temps, l'automatisation offerte est construite (moins d'1&nbsp;h de travail), sur des données de test. Au compte rendu, elle est installée avec vous. Vous recevez le compte rendu de l'audit, puis le devis dans la foulée. Aucune obligation de le signer&nbsp;: l'automatisation offerte reste à vous, telle quelle, sans maintenance.</p></div></div></li>
+            <li data-etape="3"><div class="ligne-tete"><span class="num mono">04</span><h3>Préparation.</h3></div>
+              <div class="ligne-corps"><div><p class="carte-etape mono" aria-hidden="true">Étape 04 / 06</p><p class="carte-titre" aria-hidden="true">Préparation.</p><p class="micro mono">Données de test, pas les vôtres</p><p>À la signature du devis et à la réception d'un acompte de 50&nbsp;%, les automatisations du pack sont construites et testées sur des données de test, sans toucher à vos données.</p></div></div></li>
+            <li data-etape="4"><div class="ligne-tete"><span class="num mono">05</span><h3>Installation, 30 à 45&nbsp;min.</h3></div>
+              <div class="ligne-corps"><div><p class="carte-etape mono" aria-hidden="true">Étape 05 / 06</p><p class="carte-titre" aria-hidden="true">Installation, 30 à 45&nbsp;min.</p><p>Nevertwice prend la main sur votre ordinateur, avec votre accord, pour l'installation&nbsp;: Assistance rapide sous Windows, TeamViewer sous Mac. Vous saisissez vous-même vos mots de passe. Puis nous faisons la mise en route avec vous.</p></div></div></li>
+            <li data-etape="5"><div class="ligne-tete"><span class="num mono">06</span><h3>Remise.</h3></div>
+              <div class="ligne-corps"><div><p class="carte-etape mono" aria-hidden="true">Étape 06 / 06</p><p class="carte-titre" aria-hidden="true">Remise.</p><p>Documentation de reprise, liste des accès, courte vidéo d'explication. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: contenu exact de la remise]</span></p></div></div></li>
+          </ol>
+          <div class="devis">
+            <div class="cellule temps" data-t="1" data-t-ordi="1">
+              <p class="etiquette mono">Ce que contient le devis</p>
+              <ul class="liste">
+                <li>Les automatisations retenues (un pack de 3, choisies parmi des modèles éprouvés&nbsp;; tout ajout fait l'objet d'un devis séparé).</li>
+                <li>Les heures récupérables, chiffrées en heures par semaine à partir de la mesure faite avec vous à l'audit.</li>
+                <li>Tout abonnement nécessaire à votre nom, avec son coût, même s'il est nul.</li>
+                <li>Ce que vos logiciels actuels font déjà.</li>
+                <li>Le calendrier et les modalités de paiement (acompte de 50&nbsp;% à la signature).</li>
+              </ul>
+            </div>
+            <div class="cellule temps" data-t="2" data-t-ordi="2">
+              <p class="etiquette mono">Ce que ça vous demande</p>
+              <div class="barres-temps">
+                <p class="barre-titre mono">Avant décision · 1&nbsp;h&nbsp;30 à 1&nbsp;h&nbsp;45, en deux rendez-vous</p>
+                <p class="barre"><span style="--l:60" class="seg">Audit ≈ 1&nbsp;h</span><span style="--l:40" class="seg seg-b">Compte rendu 30–45&nbsp;min</span></p>
+                <p class="barre-titre mono">Après signature</p>
+                <p class="barre"><span style="--l:60" class="seg">Cadrage ≈ 1&nbsp;h</span><span style="--l:40" class="seg seg-b">Installation 30–45&nbsp;min</span></p>
+                <p class="a-confirmer">[À confirmer par Duncan&nbsp;: le cadrage d'1&nbsp;h après signature]</p>
+              </div>
+              <p class="a-valider"><span class="etiquette mono">Garantie</span> [À valider&nbsp;: garantie à 60 jours, publiée quand les CGV qui la portent existeront.]</p>
+            </div>
+          </div>
+      </div></div>
+    </section>
+
+    <!-- 05 · CE QUE VOUS GARDEZ : six mécanismes, puis « qui voit quoi » et qui est derrière. -->
+    <section id="controle" class="ecran controle" data-section="05" data-nom="Ce que vous gardez" data-surface="gris" data-cadre="controle" aria-labelledby="titre-controle">
+      <div class="collant"><div class="calque">
+        <div class="controle-tete">
+          <p class="surtitre mono">Ce que vous gardez</p>
+          <h2 id="titre-controle" class="titre-plan">Ce que vous gardez sous contrôle.</h2>
+          <p class="accroche">Les automatisations tournent dans vos comptes, avec vos adresses, et s'arrêtent quand vous le décidez.</p>
+          <p class="compteurs mono" aria-hidden="true"><span>Mots de passe gardés&nbsp;: 0</span><span>Comptes&nbsp;: à votre nom</span><span>2 packs en construction, pas plus</span></p>
+        </div>
+        <ol class="cartes cartes-a">
+          <li class="carte temps" data-t="0" data-t-ordi="0"><p class="carte-num mono">01</p><h3>Les comptes sont à votre nom.</h3><p>Les automatisations tournent dans votre Microsoft&nbsp;365. Si un abonnement supplémentaire est nécessaire, il est ouvert à votre nom, payé par vous, et écrit dans le devis. Rien ne tourne sur un serveur de Nevertwice.</p></li>
+          <li class="carte temps" data-t="1" data-t-ordi="0"><p class="carte-num mono">02</p><h3>Aucun mot de passe gardé.</h3><p>Pendant l'installation, Nevertwice prend la main sur votre ordinateur avec votre accord&nbsp;; vous tapez vos mots de passe. La session est fermée une fois l'installation terminée. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: sous maintenance, accès «&nbsp;invité&nbsp;» révocable par vous]</span></p></li>
+          <li class="carte temps" data-t="2" data-t-ordi="0"><p class="carte-num mono">03</p><h3>Vos données pendant la préparation.</h3><p>Tout est construit et testé sur des données de test. À l'audit, on vous demande un exemple anonymisé, jamais un export. <span class="a-confirmer">[À confirmer par Duncan, avant publication&nbsp;: suppression des exemples reçus, hébergement hors Microsoft&nbsp;365, clause RGPD article 28, secret professionnel]</span></p></li>
+        </ol>
+        <ol class="cartes cartes-b" start="4">
+          <li class="carte temps" data-t="3" data-t-ordi="0"><p class="carte-num mono">04</p><h3>Ce qui part en votre nom, vous l'avez validé.</h3><p>Les textes des messages sont validés par vous avant la mise en route. Pour chaque automatisation, vous choisissez&nbsp;: envoi direct, ou brouillon qui attend votre clic.</p></li>
+          <li class="carte temps" data-t="4" data-t-ordi="0"><p class="carte-num mono">05</p><h3>Si quelque chose casse.</h3><p>Chaque automatisation envoie une alerte par e-mail quand une exécution échoue. Les journaux d'exécution disent ce qui a tourné, quand, et ce qui a échoué. Sous contrat de maintenance, la prise en charge démarre sous 1 jour ouvré <span class="a-valider">[À valider]</span>&nbsp;; sans maintenance, la réparation fait l'objet d'un devis.</p></li>
+          <li class="carte temps" data-t="5" data-t-ordi="0"><p class="carte-num mono">06</p><h3>Pour arrêter.</h3><p>Chaque automatisation est livrée avec une fiche d'une page&nbsp;: ce qu'elle fait, comment l'arrêter. Vous pouvez la désactiver vous-même. Si Nevertwice s'arrête, vos automatisations continuent de tourner&nbsp;: elles sont dans vos comptes, avec leur documentation de reprise.</p></li>
+        </ol>
+        <div class="qui temps" data-t="6" data-t-ordi="1">
+          <div class="cellule">
+            <p class="etiquette mono">Qui voit quoi</p>
+            <table class="tableau">
+              <thead><tr><th scope="col"><span class="visuellement-cache">Élément</span></th><th scope="col" class="mono">Vous</th><th scope="col" class="mono">Nevertwice</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Vos comptes Microsoft&nbsp;365</th><td>propriétaire</td><td>pendant l'installation, sur votre écran, avec votre accord</td></tr>
+                <tr><th scope="row">Vos mots de passe</th><td>vous les tapez</td><td>aucun gardé</td></tr>
+                <tr><th scope="row">Vos données clients pendant la préparation</th><td>elles restent chez vous</td><td>données de test, exemple anonymisé</td></tr>
+                <tr><th scope="row">Les alertes d'échec</th><td>reçues</td><td><span class="a-confirmer">[À confirmer par Duncan&nbsp;: en copie seulement sous maintenance&nbsp;?]</span></td></tr>
+              </tbody>
+            </table>
+            <p class="bon-a-savoir"><span class="etiquette mono">Bon à savoir</span> Une automatisation Microsoft appartient à une personne du cabinet. Si cette personne part, elle s'arrête&nbsp;: nous recommandons de nommer un deuxième propriétaire, et nous l'écrivons dans la fiche.</p>
+          </div>
+        </div>
+        <div class="derriere temps" data-t="7" data-t-ordi="1">
+          <figure class="portrait">
+            <canvas class="trame" data-trame="portrait" aria-hidden="true"></canvas>
+            <figcaption class="mono">[portrait à venir]</figcaption>
+          </figure>
+          <div>
+            <p class="etiquette mono">Qui est derrière</p>
+            <p class="phrase-claire">Une seule personne répond, de l'audit à la maintenance&nbsp;: Duncan, administrateur systèmes et réseaux, des années d'infogérance pour des TPE et PME (Microsoft&nbsp;365, Entra ID, réseaux).</p>
+            <p class="micro mono">Capacité annoncée&nbsp;: 2 packs en construction en même temps, pas plus.</p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 06 · QUESTIONS : huit dépliants, un seul ouvert à la fois. v4 : la section dure plus longtemps (une question
+         s'ouvre à chaque pas de défilement, on peut toujours cliquer), les lignes entrent en cascade, la réponse se déplie. -->
+    <section id="questions" class="ecran questions" data-pas="44" data-section="06" data-nom="Questions" data-surface="nuit" data-cadre="questions" aria-labelledby="titre-questions">
+      <div class="collant"><div class="calque">
+        <div class="questions-tete">
+          <p class="surtitre mono">Questions</p>
+          <h2 id="titre-questions" class="titre-plan">Les questions qu'on nous pose.</h2>
+          <p class="accroche">Si la vôtre n'y est pas, posez-la à l'audit.</p>
+          <p class="faq-compteur" aria-hidden="true"><span class="faq-num" data-faq-num>01</span><span class="mono">/08</span></p>
+          <p class="micro-legende mono">Aucun prix sur cette page. Il est dans le devis.</p>
+        </div>
+        <div class="faq temps" data-t="0" data-t-ordi="0" data-phases="4" data-phases-ordi="8">
+          <details class="question" name="faq" open><summary data-curseur="lien"><span class="mono">01</span>Avec quels outils ça marche&nbsp;?</summary><p>Microsoft&nbsp;365 en priorité&nbsp;: Outlook, Excel, et Power Automate, déjà inclus dans la plupart des abonnements. Google Workspace&nbsp;: examiné au cas par cas. Votre logiciel comptable&nbsp;: vérifié à l'audit, avec ce qu'il fait déjà. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: logiciels comptables avec lesquels une connexion a été testée]</span></p></details>
+          <details class="question" name="faq"><summary data-curseur="lien" data-legende="Données de test, pas les vôtres"><span class="mono">02</span>Mes données clients passent-elles chez vous&nbsp;?</summary><p>Pendant la préparation, non&nbsp;: tout est construit sur des données de test, et l'audit se fait avec un exemple anonymisé. En service, les automatisations tournent dans vos comptes. Si un service extérieur est nécessaire (par exemple pour lire une pièce), il est ouvert à votre nom et nommé dans le devis. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: hébergement et RGPD]</span></p></details>
+          <details class="question" name="faq"><summary data-curseur="lien"><span class="mono">03</span>Combien de temps avant que ça tourne&nbsp;?</summary><p>L'automatisation offerte&nbsp;: installée au compte rendu, idéalement sous 24&nbsp;h ouvrées après l'audit. Le pack&nbsp;: la construction démarre à la signature et à l'acompte&nbsp;; le calendrier est écrit dans le devis. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: afficher «&nbsp;2 à 3 semaines&nbsp;»&nbsp;?]</span></p></details>
+          <details class="question" name="faq"><summary data-curseur="lien"><span class="mono">04</span>Et si un client ne répond jamais&nbsp;?</summary><p>Les relances s'arrêtent après le nombre que vous avez fixé, et la personne responsable du dossier reçoit une alerte «&nbsp;à appeler&nbsp;». L'appel reste à vous.</p></details>
+        </div>
+        <div class="faq temps" data-t="1" data-t-ordi="0" data-phases="4" data-phases-ordi="8">
+          <details class="question" name="faq"><summary data-curseur="lien"><span class="mono">05</span>Qui valide ce qui part&nbsp;?</summary><p>Vous. Les textes sont validés avant la mise en route, et chaque automatisation peut fonctionner en envoi direct ou en brouillon à valider.</p></details>
+          <details class="question" name="faq"><summary data-curseur="lien"><span class="mono">06</span>Comment on arrête&nbsp;?</summary><p>Chaque automatisation se désactive depuis vos outils&nbsp;; la fiche livrée explique comment. Tout est à votre nom&nbsp;: rien à récupérer chez nous. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: maintenance «&nbsp;sans engagement&nbsp;» et préavis]</span></p></details>
+          <details class="question" name="faq"><summary data-curseur="lien" data-legende="2 packs en construction, pas plus"><span class="mono">07</span>Qui est derrière Nevertwice&nbsp;?</summary><p>Duncan, une seule personne, ancien administrateur systèmes et réseaux en infogérance pour des TPE et PME. Il fait l'audit, construit, installe et répond. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: ce qui se passe pendant ses congés&nbsp;; prestataire de secours]</span></p></details>
+          <details class="question" name="faq"><summary data-curseur="lien"><span class="mono">08</span>Pourquoi pas en interne, ou avec un logiciel du marché&nbsp;?</summary><p>Si votre logiciel fait déjà la tâche, l'audit vous le dit et vous n'avez rien à nous payer pour ça. Les outils sont souvent déjà là (Power Automate est dans Microsoft&nbsp;365)&nbsp;; ce qui manque, c'est le temps de construire, tester et documenter. C'est ce que nous faisons, dans vos comptes, pour que vous puissiez reprendre la main.</p></details>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 07 · RÉSERVER UN AUDIT : une action, et ce qui suit. La balise est enfin finie, voyant vert. -->
+    <section id="contact" class="ecran contact" data-section="07" data-nom="Réserver un audit" data-surface="nuit" data-cadre="contact" aria-labelledby="titre-contact">
+      <div class="collant"><div class="calque">
+        <div class="contact-texte">
+          <p class="surtitre mono">Réserver un audit</p>
+          <h2 id="titre-contact" class="titre-scene">Réserver un audit.</h2>
+          <p class="chapo">Environ 1&nbsp;h en visio, gratuit, sans obligation de signer.</p>
+          <ul class="contact-faits">
+            <li>Au moment de réserver, 6 questions&nbsp;: effectif, messagerie, logiciels métier, tâche répétitive principale, qui gère votre informatique, environnement cloud.</li>
+            <li>Pour qui&nbsp;: cabinets de 1 à 10 personnes, avec au moins une tâche qui revient plusieurs fois par semaine.</li>
+            <li>Si rien ne s'automatise chez vous, on vous le dit, et vous recevez quand même le compte rendu.</li>
+          </ul>
+          <div class="actions">
+            <a class="bouton" href="#adresse" data-curseur="bouton" data-legende="≈ 1 h · visio · gratuit"><span>Réserver un audit</span></a>
+            <span class="a-confirmer mono">[lien de réservation à confirmer]</span>
+          </div>
+          <p class="adresse" id="adresse" tabindex="-1">
+            <span class="mono adresse-etiquette">Écrire à</span>
+            <span class="adresse-grande">[adresse de contact à confirmer]</span>
+          </p>
+        </div>
+        <div class="zone-objet" data-curseur="objet" aria-hidden="true"></div>
+        <footer class="pied mono">
+          <span class="pied-marque" data-wordmark>nevertwice.</span>
+          <p>[Mentions légales à venir&nbsp;: entreprise en cours de création]</p>
+          <p>Aucune donnée collectée sur cette page.</p>
+          <a class="pied-lien" href="#accueil" data-curseur="lien">Retour en haut</a>
+        </footer>
+      </div></div>
+    </section>
+  </main>
+
+  <!-- Curseur (souris uniquement ; clavier et tactile gardent le comportement normal). -->
+  <div class="curseur" aria-hidden="true">
+    <div class="curseur-anneau"><span class="curseur-icone"></span></div>
+    <div class="curseur-point"><svg viewBox="-12 -12 24 24"><path d="M2.6 -8.7 A3 3 0 0 0 -2.6 -8.7 L-8.83 2.1 A3 3 0 0 0 -6.23 6.6 L6.23 6.6 A3 3 0 0 0 8.83 2.1 Z"/><circle cx="0" cy="0" r="2.3"/></svg></div>
+    <div class="curseur-legende mono"></div>
+  </div>
+
+</body>
+</html>

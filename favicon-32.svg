@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="nevertwice.">
+<title>nevertwice.</title>
+<rect width="32" height="32" rx="7" fill="#0e0f10"/>
+<path class="logo-balise" fill="#dcdcdc" fill-rule="evenodd" d="M18.64 8.6A3.05 3.05 0 0 0 13.36 8.6L6.35 20.74A3.05 3.05 0 0 0 8.99 25.32L23.01 25.32A3.05 3.05 0 0 0 25.65 20.74ZM12.45 18.22A3.55 3.55 0 1 0 19.55 18.22A3.55 3.55 0 1 0 12.45 18.22Z"/>
+<circle class="logo-puits" fill="#0e0f10" cx="16" cy="18.22" r="3.95"/>
+<circle class="logo-voyant" fill="#2FF08A" cx="16" cy="18.22" r="2.27"/>
+</svg>
