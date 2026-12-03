@@ -11,8 +11,8 @@
   <link rel="icon" href="./favicon-16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" crossorigin src="./assets/index-7xg2MN1h.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-SKwNdRTo.css">
+  <script type="module" crossorigin src="./assets/index-Xyct5P2M.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-WAxp24kn.css">
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -25,8 +25,6 @@
 
   <!-- La forme en métal liquide (décorative : tout le texte est dans la page). Fond transparent. -->
   <canvas id="scene" aria-hidden="true"></canvas>
-  <!-- La couronne de triangles autour du rond pastel pendant la plongée (v2). -->
-  <canvas class="couronne" aria-hidden="true"></canvas>
 
   <!-- Sans WebGL : la même histoire en six dessins vectoriels qui se relaient (fouillis → balise). -->
   <div class="secours" aria-hidden="true">
@@ -309,7 +307,7 @@
     </section>
 
     <!-- 03 · FACTURE ÉLECTRONIQUE : la frise réglementaire, puis ce que nous faisons et ne faisons pas. -->
-    <section id="facture-electronique" class="ecran facture" data-section="03" data-nom="Facture électronique" data-surface="pastel" data-cadre="facture" aria-labelledby="titre-facture">
+    <section id="facture-electronique" class="ecran facture" data-section="03" data-nom="Facture électronique" data-surface="gris" data-cadre="facture" aria-labelledby="titre-facture">
       <div class="collant"><div class="calque">
         <div class="plan">
           <div class="plan-tete">
@@ -318,11 +316,24 @@
             <p class="accroche">Depuis le 1<sup>er</sup> septembre 2026, toutes les entreprises assujetties à la TVA doivent pouvoir recevoir des factures électroniques. Au 1<sup>er</sup> septembre 2027, les PME et micro-entreprises devront aussi les émettre. Votre cabinet compris.</p>
           </div>
           <div class="plan-corps plan-corps-a">
-            <div class="cellule temps" data-t="0" data-t-ordi="0">
+            <!-- d'après north.cloud : un grand chiffre et un sélecteur en pilules (2026 / 2027) -->
+            <div class="cellule cellule-chiffre temps" data-t="0" data-t-ordi="0">
               <p class="etiquette mono">La frise réglementaire</p>
-              <ol class="frise-loi">
-                <li><time class="date mono" datetime="2026-09-01">01.09.2026</time><p>Réception obligatoire&nbsp;: toutes les entreprises.</p><p>Émission + e-reporting&nbsp;: grandes entreprises et ETI.</p></li>
-                <li class="a-venir"><time class="date mono" datetime="2027-09-01">01.09.2027</time><p>Émission + e-reporting&nbsp;: PME et micro-entreprises.</p><p class="micro mono">Émission TPE / PME&nbsp;: 01.09.2027</p></li>
+              <div class="pilules" role="group" aria-label="Échéance">
+                <button type="button" class="pilule" aria-pressed="true" data-echeance="0" data-curseur="lien">Réception</button>
+                <button type="button" class="pilule" aria-pressed="false" data-echeance="1" data-curseur="lien">Émission PME</button>
+              </div>
+              <ol class="echeances">
+                <li class="echeance actif" data-echeance="0">
+                  <time class="grand-chiffre" datetime="2026-09-01">01.09<span>.26</span></time>
+                  <p class="echeance-titre mono">Réception obligatoire&nbsp;: toutes les entreprises</p>
+                  <p>Émission + e-reporting&nbsp;: grandes entreprises et ETI.</p>
+                </li>
+                <li class="echeance" data-echeance="1">
+                  <time class="grand-chiffre" datetime="2027-09-01">01.09<span>.27</span></time>
+                  <p class="echeance-titre mono">Émission + e-reporting&nbsp;: PME et micro-entreprises</p>
+                  <p>Émission TPE / PME&nbsp;: 01.09.2027.</p>
+                </li>
               </ol>
               <p class="legende mono">Source&nbsp;: impots.gouv.fr, page «&nbsp;Je découvre la facturation électronique&nbsp;» (modifiée le 26/05/2026), consultée le 02/12/2026.</p>
             </div>
@@ -337,21 +348,29 @@
               </dl>
             </div>
           </div>
+          <!-- d'après partner.clleancode.com : un bandeau qui défile, puis trois cartes de couleur (pastel, clair, nuit) -->
           <div class="plan-corps plan-corps-b">
-            <div class="cellule cellule-large temps" data-t="2" data-t-ordi="1">
-              <p class="etiquette mono">Ce que ça change dans un cabinet</p>
+            <p class="bandeau" aria-hidden="true"><span class="bandeau-piste"><span>Ce que ça change <i>⬢</i> Ce que nous faisons <i>⬢</i> Ce que nous ne faisons pas <i>⬢</i>&nbsp;</span><span>Ce que ça change <i>⬢</i> Ce que nous faisons <i>⬢</i> Ce que nous ne faisons pas <i>⬢</i>&nbsp;</span></span></p>
+            <article class="carte-couleur carte-pastel temps" data-t="2" data-t-ordi="1">
+              <p class="carte-pastille"><span class="point"></span>Ce que ça change dans un cabinet</p>
+              <span class="alveoles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <p class="phrase-claire">Votre cabinet doit déjà pouvoir recevoir les factures électroniques de ses fournisseurs soumis à l'émission, et émettra les siennes en 2027. En parallèle, vos clients TPE continuent souvent de vous envoyer du papier et des PDF&nbsp;: deux circuits à tenir en même temps.</p>
-            </div>
-            <div class="cellule temps" data-t="3" data-t-ordi="1">
-              <p class="etiquette mono"><span class="pastille pastille-vert"></span>Ce que Nevertwice fait</p>
+              <h3 class="carte-grand">Deux circuits à&nbsp;tenir.</h3>
+              <p class="carte-tags mono">Réception 2026 <span>/</span> Émission 2027 <span>/</span> Papier et PDF</p>
+            </article>
+            <article class="carte-couleur carte-claire temps" data-t="3" data-t-ordi="1">
+              <p class="carte-pastille"><span class="point point-vert"></span>Ce que Nevertwice fait</p>
+              <h3 class="carte-grand">Relier, ranger, vérifier.</h3>
               <ul class="liste">
                 <li><strong>Relier vos outils existants à votre plateforme agréée</strong>, au lieu de les remplacer&nbsp;: un devis signé peut déclencher la préparation de la facture dans votre outil de facturation, son dépôt sur la plateforme, puis le suivi de son statut et la relance si elle n'est pas payée.</li>
                 <li><strong>Côté réception&nbsp;:</strong> récupérer les factures reçues sur la plateforme, les ranger dans le bon dossier et vous alerter, comme une pièce.</li>
                 <li><strong>Vérifier à l'audit</strong> ce que votre logiciel et votre plateforme font déjà. S'ils couvrent le besoin, on vous le dit, et il n'y a rien à acheter.</li>
               </ul>
-            </div>
-            <div class="cellule temps" data-t="4" data-t-ordi="1">
-              <p class="etiquette mono"><span class="pastille pastille-non"></span>Ce que Nevertwice ne fait pas</p>
+              <p class="carte-tags mono">Votre plateforme <span>/</span> Votre outil de facturation <span>/</span> Vos dossiers</p>
+            </article>
+            <article class="carte-couleur carte-nuit temps" data-t="4" data-t-ordi="1" data-surface="nuit">
+              <p class="carte-pastille"><span class="point point-non"></span>Ce que Nevertwice ne fait pas</p>
+              <p class="carte-vertical" aria-hidden="true">jamais</p>
               <ul class="liste">
                 <li>Nevertwice <strong>n'est pas une plateforme agréée</strong> et ne transmet pas vos factures à l'administration à la place de la plateforme.</li>
                 <li>Nevertwice ne choisit pas la plateforme à votre place et n'ouvre pas de compte à son nom&nbsp;: l'abonnement est le vôtre.</li>
@@ -368,7 +387,7 @@
                   </ul>
                 </div>
               </details>
-            </div>
+            </article>
           </div>
           <i class="losange" style="--x:0;--y:0" aria-hidden="true"></i><i class="losange" style="--x:1;--y:0" aria-hidden="true"></i>
           <i class="losange" style="--x:0;--y:1" aria-hidden="true"></i><i class="losange" style="--x:1;--y:1" aria-hidden="true"></i>
@@ -436,19 +455,23 @@
           <p class="surtitre mono">Ce que vous gardez</p>
           <h2 id="titre-controle" class="titre-plan">Ce que vous gardez sous contrôle.</h2>
           <p class="accroche">Les automatisations tournent dans vos comptes, avec vos adresses, et s'arrêtent quand vous le décidez.</p>
-          <p class="compteurs mono" aria-hidden="true"><span>Mots de passe gardés&nbsp;: 0</span><span>Comptes&nbsp;: à votre nom</span><span>2 packs en construction, pas plus</span></p>
+          <div class="compteurs" aria-hidden="true"><p class="grand-chiffre">0</p><p class="mono compteur-legende">Mot de passe gardé</p><p class="mono"><span>Comptes&nbsp;: à votre nom</span><span>2 packs en construction, pas plus</span></p></div>
         </div>
+        <!-- 03/12 · d'après partner.clleancode.com : sur ordinateur, les six cartes s'empilent ; chacune monte
+             par-dessus la précédente, qui n'en laisse dépasser que son titre. -->
+        <div class="pile">
         <ol class="cartes cartes-a">
-          <li class="carte temps" data-t="0" data-t-ordi="0"><p class="carte-num mono">01</p><h3>Les comptes sont à votre nom.</h3><p>Les automatisations tournent dans votre Microsoft&nbsp;365. Si un abonnement supplémentaire est nécessaire, il est ouvert à votre nom, payé par vous, et écrit dans le devis. Rien ne tourne sur un serveur de Nevertwice.</p></li>
-          <li class="carte temps" data-t="1" data-t-ordi="0"><p class="carte-num mono">02</p><h3>Aucun mot de passe gardé.</h3><p>Pendant l'installation, Nevertwice prend la main sur votre ordinateur avec votre accord&nbsp;; vous tapez vos mots de passe. La session est fermée une fois l'installation terminée. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: sous maintenance, accès «&nbsp;invité&nbsp;» révocable par vous]</span></p></li>
-          <li class="carte temps" data-t="2" data-t-ordi="0"><p class="carte-num mono">03</p><h3>Vos données pendant la préparation.</h3><p>Tout est construit et testé sur des données de test. À l'audit, on vous demande un exemple anonymisé, jamais un export. <span class="a-confirmer">[À confirmer par Duncan, avant publication&nbsp;: suppression des exemples reçus, hébergement hors Microsoft&nbsp;365, clause RGPD article 28, secret professionnel]</span></p></li>
+          <li class="carte carte-claire temps" data-t="0" data-t-ordi="0" style="--i:0"><span class="carte-fleche" aria-hidden="true">↘</span><p class="carte-num mono">01</p><h3>Les comptes sont à votre nom.</h3><p>Les automatisations tournent dans votre Microsoft&nbsp;365. Si un abonnement supplémentaire est nécessaire, il est ouvert à votre nom, payé par vous, et écrit dans le devis. Rien ne tourne sur un serveur de Nevertwice.</p></li>
+          <li class="carte carte-pastel temps" data-t="1" data-t-ordi="1" style="--i:1"><span class="carte-fleche" aria-hidden="true">↘</span><p class="carte-num mono">02</p><h3>Aucun mot de passe gardé.</h3><p>Pendant l'installation, Nevertwice prend la main sur votre ordinateur avec votre accord&nbsp;; vous tapez vos mots de passe. La session est fermée une fois l'installation terminée. <span class="a-confirmer">[À confirmer par Duncan&nbsp;: sous maintenance, accès «&nbsp;invité&nbsp;» révocable par vous]</span></p></li>
+          <li class="carte carte-nuit temps" data-t="2" data-t-ordi="2" style="--i:2"><span class="carte-fleche" aria-hidden="true">↘</span><p class="carte-num mono">03</p><h3>Vos données pendant la préparation.</h3><p>Tout est construit et testé sur des données de test. À l'audit, on vous demande un exemple anonymisé, jamais un export. <span class="a-confirmer">[À confirmer par Duncan, avant publication&nbsp;: suppression des exemples reçus, hébergement hors Microsoft&nbsp;365, clause RGPD article 28, secret professionnel]</span></p></li>
         </ol>
         <ol class="cartes cartes-b" start="4">
-          <li class="carte temps" data-t="3" data-t-ordi="0"><p class="carte-num mono">04</p><h3>Ce qui part en votre nom, vous l'avez validé.</h3><p>Les textes des messages sont validés par vous avant la mise en route. Pour chaque automatisation, vous choisissez&nbsp;: envoi direct, ou brouillon qui attend votre clic.</p></li>
-          <li class="carte temps" data-t="4" data-t-ordi="0"><p class="carte-num mono">05</p><h3>Si quelque chose casse.</h3><p>Chaque automatisation envoie une alerte par e-mail quand une exécution échoue. Les journaux d'exécution disent ce qui a tourné, quand, et ce qui a échoué. Sous contrat de maintenance, la prise en charge démarre sous 1 jour ouvré <span class="a-valider">[À valider]</span>&nbsp;; sans maintenance, la réparation fait l'objet d'un devis.</p></li>
-          <li class="carte temps" data-t="5" data-t-ordi="0"><p class="carte-num mono">06</p><h3>Pour arrêter.</h3><p>Chaque automatisation est livrée avec une fiche d'une page&nbsp;: ce qu'elle fait, comment l'arrêter. Vous pouvez la désactiver vous-même. Si Nevertwice s'arrête, vos automatisations continuent de tourner&nbsp;: elles sont dans vos comptes, avec leur documentation de reprise.</p></li>
+          <li class="carte carte-claire temps" data-t="3" data-t-ordi="3" style="--i:3"><span class="carte-fleche" aria-hidden="true">↘</span><p class="carte-num mono">04</p><h3>Ce qui part en votre nom, vous l'avez validé.</h3><p>Les textes des messages sont validés par vous avant la mise en route. Pour chaque automatisation, vous choisissez&nbsp;: envoi direct, ou brouillon qui attend votre clic.</p></li>
+          <li class="carte carte-pastel temps" data-t="4" data-t-ordi="4" style="--i:4"><span class="carte-fleche" aria-hidden="true">↘</span><p class="carte-num mono">05</p><h3>Si quelque chose casse.</h3><p>Chaque automatisation envoie une alerte par e-mail quand une exécution échoue. Les journaux d'exécution disent ce qui a tourné, quand, et ce qui a échoué. Sous contrat de maintenance, la prise en charge démarre sous 1 jour ouvré <span class="a-valider">[À valider]</span>&nbsp;; sans maintenance, la réparation fait l'objet d'un devis.</p></li>
+          <li class="carte carte-nuit temps" data-t="5" data-t-ordi="5" style="--i:5"><span class="carte-fleche" aria-hidden="true">↘</span><p class="carte-num mono">06</p><h3>Pour arrêter.</h3><p>Chaque automatisation est livrée avec une fiche d'une page&nbsp;: ce qu'elle fait, comment l'arrêter. Vous pouvez la désactiver vous-même. Si Nevertwice s'arrête, vos automatisations continuent de tourner&nbsp;: elles sont dans vos comptes, avec leur documentation de reprise.</p></li>
         </ol>
-        <div class="qui temps" data-t="6" data-t-ordi="1">
+        </div>
+        <div class="qui temps" data-t="6" data-t-ordi="6">
           <div class="cellule">
             <p class="etiquette mono">Qui voit quoi</p>
             <table class="tableau">
@@ -463,7 +486,7 @@
             <p class="bon-a-savoir"><span class="etiquette mono">Bon à savoir</span> Une automatisation Microsoft appartient à une personne du cabinet. Si cette personne part, elle s'arrête&nbsp;: nous recommandons de nommer un deuxième propriétaire, et nous l'écrivons dans la fiche.</p>
           </div>
         </div>
-        <div class="derriere temps" data-t="7" data-t-ordi="1">
+        <div class="derriere temps" data-t="7" data-t-ordi="6">
           <figure class="portrait">
             <canvas class="trame" data-trame="portrait" aria-hidden="true"></canvas>
             <figcaption class="mono">[portrait à venir]</figcaption>
