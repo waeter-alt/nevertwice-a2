@@ -11,8 +11,8 @@
   <link rel="icon" href="./favicon-16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" crossorigin src="./assets/index-hemvm_rv.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B-vafkej.css">
+  <script type="module" crossorigin src="./assets/index-DK6adztM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BcIOCywt.css">
 </head>
 <body>
   <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -104,6 +104,13 @@
       <span class="visite-icone" aria-hidden="true"></span><span data-visite-texte>Faire le tour</span>
     </button>
     <div class="son mono">
+      <div class="skins">
+        <button class="skin-bouton" type="button" data-skin-bouton data-curseur="lien" aria-haspopup="menu" aria-expanded="false" aria-label="Changer de skin">
+          <span class="skin-pastille" aria-hidden="true"></span><span class="skin-libelle">Skin</span>
+        </button>
+        <ul class="skin-liste" data-skin-liste role="menu" aria-label="Skins de couleur" hidden></ul>
+      </div>
+      <span class="son-sep" aria-hidden="true"></span>
       <button class="son-fleche" type="button" data-son-precedent data-curseur="lien" aria-label="Ambiance précédente">‹</button>
       <span class="son-titre" data-son-titre aria-live="polite">1. Veille de nuit</span>
       <button class="son-fleche" type="button" data-son-suivant data-curseur="lien" aria-label="Ambiance suivante">›</button>
@@ -298,10 +305,10 @@
           <h2 id="titre-rien" class="rien-titre"><span>Rien</span> <span>à signaler.</span></h2>
           <p class="rien-chapo">Chaque automatisation envoie une alerte par e-mail quand une exécution échoue. Tant que vous n'en recevez pas, il n'y a rien à faire.</p>
           <dl class="lecture">
-            <div><dt class="mono"><span class="pastille pastille-vert"></span>Voyant vert</dt><dd>La dernière exécution a réussi.</dd></div>
+            <div><dt class="mono"><span class="pastille pastille-vert"></span>Voyant <span data-voyant-nom>vert</span></dt><dd>La dernière exécution a réussi.</dd></div>
             <div><dt class="mono"><span class="pastille pastille-alerte"></span>Alerte</dt><dd>Un e-mail vous dit laquelle a échoué. Les journaux d'exécution disent ce qui a tourné, quand, et ce qui a échoué.</dd></div>
           </dl>
-          <p class="micro-legende mono">Voyant vert = dernière exécution réussie</p>
+          <p class="micro-legende mono">Voyant <span data-voyant-nom>vert</span> = dernière exécution réussie</p>
         </div>
       </div></div>
     </section>
